@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Make the project root importable regardless of how pytest is invoked.
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -13,6 +13,10 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DBT_DIR = PROJECT_ROOT / "dbt"
 
+# Script entry point: make the project's packages importable.
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 
 def run_dbt(command: list[str]) -> None:
     env = {**os.environ, "CV_DB_PATH": str(PROJECT_ROOT / "data" / "compliancevault.duckdb")}
