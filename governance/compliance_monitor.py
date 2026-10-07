@@ -10,6 +10,7 @@ Two checks, both runnable on a schedule (cron or Airflow):
 
 from datetime import datetime, timedelta, timezone
 
+from governance import audit_log
 from governance.db import connect
 
 DEFAULT_ANOMALY_THRESHOLD = 5
@@ -21,9 +22,14 @@ def check_unusual_sensitive_access(
     threshold: int = DEFAULT_ANOMALY_THRESHOLD,
     window_hours: int = DEFAULT_WINDOW_HOURS,
 ) -> list[tuple]:
-    """Return (user, access_count) pairs above the threshold inside the window."""
+    """Return (user, access_count) pairs above the threshold inside the window.
+
+    An empty or missing audit trail is a normal state for a freshly
+    deployed database, so this check creates the audit objects it reads.
+    """
     con = connect(db_path)
     try:
+        audit_log.ensure_audit_objects(con)
         cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
         offenders = con.execute(
             """
