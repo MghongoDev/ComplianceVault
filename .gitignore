@@ -1,0 +1,22 @@
+# Secrets and keys — never commit
+.env
+secrets/
+*.key
+
+# Data and databases (synthetic, but regenerable and bulky)
+data/
+*.duckdb
+*.duckdb.wal
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# dbt build artifacts
+dbt/logs/
+dbt/target/
+dbt/dbt_packages/
+dbt/user.yml
