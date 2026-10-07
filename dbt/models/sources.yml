@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: governed_staging
+    description: >
+      Masked and encrypted staging table built by governance/apply_governance.py.
+      This is the single materialization point of governed data; dbt models the
+      contract on top of it and never sees bronze.
+    schema: silver
+    tables:
+      - name: stg_customers_governed
+        description: "One row per customer; no plaintext direct identifiers permitted."

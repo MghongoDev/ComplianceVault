@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: customers_analyst_view
+    description: "Analyst-facing projection. Masked identifiers only."
+    columns:
+      - name: email_masked
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: customers_support_view
+    description: "Support-facing projection. Adds masked street address; never ciphertext."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: customers_admin_view
+    description: "Admin projection of the full governed row. Every access is audit-logged."
+    columns:
+      - name: ssn_encrypted
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - unique
+          - not_null

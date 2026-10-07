@@ -1,0 +1,6 @@
+compliancevault:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CV_DB_PATH', '../data/compliancevault.duckdb') }}"

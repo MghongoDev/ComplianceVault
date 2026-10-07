@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: customers_governed
+    description: "PII-masked and encrypted customer data. No plaintext direct identifiers permitted in this table."
+    columns:
+      - name: customer_id
+        description: "System key. Pinned through every layer for deletion cascades."
+        tests:
+          - unique
+          - not_null
+      - name: full_name_masked
+        tests:
+          - not_null
+      - name: email_masked
+        description: "Local part reduced to initial + ***. Domain kept for analytics."
+        tests:
+          - not_null
+      - name: ssn_encrypted
+        description: "Fernet-encrypted; must never contain plaintext SSN-formatted values."
+        tests:
+          - not_null
+      - name: payment_token_encrypted
+        description: "Fernet-encrypted payment token."
+        tests:
+          - not_null
+      - name: customer_id_hash
+        description: "Deterministic salted hash enabling joins without exposing the raw ID."
+        tests:
+          - not_null
+          - unique

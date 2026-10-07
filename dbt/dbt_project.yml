@@ -1,0 +1,16 @@
+name: compliancevault
+version: 1.0.0
+config-version: 2
+profile: compliancevault
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  compliancevault:
+    silver:
+      +materialized: view
+      +schema: silver
+    gold:
+      +materialized: view
+      +schema: gold
