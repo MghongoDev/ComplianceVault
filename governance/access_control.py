@@ -14,7 +14,6 @@ the boundary; bypassing it is a code-review problem, not a configuration one
 (see docs/decisions/0003-application-enforced-rls.md).
 """
 
-import duckdb
 
 from governance import audit_log
 from governance.db import connect

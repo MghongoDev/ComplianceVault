@@ -1,7 +1,10 @@
 from datetime import datetime, timedelta, timezone
 
 from governance.audit_log import log_sensitive_access
-from governance.compliance_monitor import check_pii_leakage_in_gold, check_unusual_sensitive_access
+from governance.compliance_monitor import (
+    check_pii_leakage_in_gold,
+    check_unusual_sensitive_access,
+)
 
 
 def test_no_anomalies_below_threshold(governed_db):

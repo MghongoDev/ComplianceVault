@@ -18,7 +18,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 def governed_db(tmp_path_factory) -> Path:
     db_path = tmp_path_factory.mktemp("governed") / "governed.duckdb"
 
-    from generator.generate_synthetic_customers import generate_customers, load_to_bronze
+    from generator.generate_synthetic_customers import (
+        generate_customers,
+        load_to_bronze,
+    )
     from governance.apply_governance import build_silver_layer
 
     load_to_bronze(generate_customers(60, seed=7), db_path=db_path)
@@ -32,6 +35,7 @@ def governed_db(tmp_path_factory) -> Path:
             env=env,
             capture_output=True,
             text=True,
+            check=False,
         )
         if result.returncode != 0:
             raise RuntimeError(

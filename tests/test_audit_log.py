@@ -1,4 +1,3 @@
-import pytest
 
 from governance.access_control import query_as_role
 from governance.audit_log import log_access, log_sensitive_access, query_audit_trail

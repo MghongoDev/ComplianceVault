@@ -18,7 +18,7 @@ import duckdb
 from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
 
 from governance import config
-from governance.db import connect, ensure_schemas
+from governance.db import connect
 
 # A column whose sampled values trip entities at least this often is treated as PII.
 PII_DETECTION_THRESHOLD = 0.3
