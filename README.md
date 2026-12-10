@@ -112,9 +112,9 @@ $ python -m governance.deletion_workflow 42
   "status": "completed"
 }
 
-bronze.customers_raw: 0 rows remain
-silver.stg_customers_governed: 0 rows remain
-gold.customers_analyst_view: 0 rows remain
+bronze.customers_raw: 0 rows for customer 42; 1999 total remain
+silver.stg_customers_governed: 0 rows for customer 42; 1999 total remain
+gold.customers_analyst_view: 0 rows for customer 42; 1999 total remain
 deletion log: [('504c2ce8fd66fb1c', 'compliance-team')]   ← hashed, no PII
 ```
 
