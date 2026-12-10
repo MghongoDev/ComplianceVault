@@ -8,7 +8,7 @@ Two checks, both runnable on a schedule (cron or Airflow):
   catching leaks between builds rather than only at build time.
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from governance import audit_log
 from governance.db import connect
@@ -30,7 +30,7 @@ def check_unusual_sensitive_access(
     con = connect(db_path)
     try:
         audit_log.ensure_audit_objects(con)
-        cutoff = datetime.now(timezone.utc) - timedelta(hours=window_hours)
+        cutoff = datetime.now(UTC) - timedelta(hours=window_hours)
         offenders = con.execute(
             """
             select user_name, count(*) as access_count

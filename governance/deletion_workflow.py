@@ -11,7 +11,7 @@ able to PROVE the deletion happened without the proof itself retaining PII.
 """
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from governance import config
 from governance.db import connect, ensure_schemas
@@ -75,7 +75,7 @@ def process_deletion_request(customer_id: int, requested_by: str, db_path=None) 
         certificate = {
             "customer_id": customer_id,
             "requested_by": requested_by,
-            "requested_at": datetime.now(timezone.utc).isoformat(),
+            "requested_at": datetime.now(UTC).isoformat(),
             "layers_processed": [],
         }
 
@@ -95,7 +95,7 @@ def process_deletion_request(customer_id: int, requested_by: str, db_path=None) 
         certificate["views_auto_reflected"] = _view_names(con)
         certificate["status"] = "completed"
 
-        completed_at = datetime.now(timezone.utc)
+        completed_at = datetime.now(UTC)
         _ensure_deletion_log(con)
         con.execute(
             f"insert into {DELETION_LOG} values (?, ?, ?, ?, ?)",

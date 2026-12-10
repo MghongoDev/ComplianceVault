@@ -12,7 +12,7 @@ action functions in governance.access_control, and sensitive access is
 logged BEFORE the value is produced, so a crash leaves evidence.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from governance import config
 from governance.db import connect, ensure_schemas
@@ -55,7 +55,7 @@ def log_access(user: str, role: str, view: str, query: str, db_path=None) -> Non
         ensure_audit_objects(con)
         con.execute(
             f"insert into {ACCESS_LOG} values (nextval('audit.access_log_seq'), ?, ?, ?, ?, ?, ?)",
-            [user, role, view, query, datetime.now(timezone.utc), "unknown"],
+            [user, role, view, query, datetime.now(UTC), "unknown"],
         )
     finally:
         con.close()
@@ -71,7 +71,7 @@ def log_sensitive_access(
         ensure_audit_objects(con)
         con.execute(
             f"insert into {SENSITIVE_LOG} values (?, ?, ?, ?, ?)",
-            [user, role, field, justification, datetime.now(timezone.utc)],
+            [user, role, field, justification, datetime.now(UTC)],
         )
         print(f"SENSITIVE ACCESS LOGGED: {user} ({role}) accessed {field} — justification: {justification}")
     finally:

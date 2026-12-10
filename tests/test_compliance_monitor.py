@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from governance.audit_log import log_sensitive_access
 from governance.compliance_monitor import (
@@ -29,7 +29,7 @@ def test_ignores_old_accesses_outside_window(tmp_path):
     # Backdate every record past the monitoring window.
     from governance.db import connect
     con = connect(db_path)
-    stale = datetime.now(timezone.utc) - timedelta(hours=48)
+    stale = datetime.now(UTC) - timedelta(hours=48)
     con.execute("update audit.sensitive_access_log set accessed_at = ?", [stale])
     con.close()
 
