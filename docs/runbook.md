@@ -23,7 +23,7 @@ silver staging build line, and `dbt test` ending `PASS=18`.
 
 ## Query a role view
 
-All reads go through the choke point — never query bronze or silver directly:
+All reads go through the choke point: never query bronze or silver directly:
 
 ```python
 from governance.access_control import query_as_role

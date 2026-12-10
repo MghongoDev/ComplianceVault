@@ -25,7 +25,7 @@ cascade. All data is synthetic (Faker). Built from
 ## Task List
 
 ### Phase 1: Foundation
-- [ ] Task 1: Scaffold — venv, requirements.txt, .gitignore, package layout, git init.
+- [ ] Task 1: Scaffold the venv, requirements.txt, .gitignore, package layout, and git init.
       Verify: `pip install -r requirements.txt` succeeds; `git status` clean tree tracked.
 - [ ] Task 2: Generator → `bronze.customers_raw` (2,000 seeded synthetic rows).
       Verify: script runs; `select count(*)` returns 2000; no duplicate emails.
@@ -34,7 +34,7 @@ cascade. All data is synthetic (Faker). Built from
 - [ ] Bronze loads with correct shape and row count
 
 ### Phase 2: Detection and governance core
-- [ ] Task 3: PII detection — Presidio scan per column, custom recognizers,
+- [ ] Task 3: PII detection with a Presidio scan per column and custom recognizers,
       classification persisted to `bronze.pii_classification`.
       Verify: scan flags name/email/phone/location + SSN/payment via custom recognizers.
 - [ ] Task 4: Masking + encryption modules (`masking.py`, `encryption.py`).
@@ -46,15 +46,15 @@ cascade. All data is synthetic (Faker). Built from
 - [ ] Detection output persisted; silver provably contains no plaintext direct identifiers
 
 ### Phase 3: Access, audit, deletion
-- [ ] Task 6: dbt project — sources, silver contract model, three gold views,
+- [ ] Task 6: dbt project with sources, a silver contract model, three gold views,
       schema tests, two PII-leakage tests.
       Verify: `dbt run` and `dbt test` pass; leakage tests fail when masking is broken.
-- [ ] Task 7: Access control — `query_as_role` choke point, role allowlist,
+- [ ] Task 7: Access control with the `query_as_role` choke point and role allowlist,
       justified unmasked lookup, admin-only decryption.
       Verify: unit tests: unknown role raises; analyst view lacks encrypted columns.
-- [ ] Task 8: Audit logging — access log + sensitive-access log with justification.
+- [ ] Task 8: Audit logging for access and sensitive access, with justification.
       Verify: every `query_as_role` call writes a row; non-admin decryption raises.
-- [ ] Task 9: Deletion workflow — cascade across all materialized layers,
+- [ ] Task 9: Deletion workflow that cascades across all materialized layers,
       hashed deletion certificate.
       Verify: isolated test DB: record gone from bronze/silver/gold; hashed audit row retained.
 
@@ -62,13 +62,13 @@ cascade. All data is synthetic (Faker). Built from
 - [ ] Role enforcement, audit trail, and deletion cascade all proven by tests
 
 ### Phase 4: Operations and polish
-- [ ] Task 10: Compliance monitor — sensitive-access anomaly check + gold leak check.
+- [ ] Task 10: Compliance monitor with sensitive-access anomaly checks and gold leak checks.
       Verify: unit tests with seeded audit rows.
-- [ ] Task 11: CI — GitHub Actions: unit tests job + dbt governance-tests job.
+- [ ] Task 11: CI with GitHub Actions for unit tests and dbt governance tests.
       Verify: workflow YAML valid; commands match what runs locally.
-- [ ] Task 12: Docs — README, data_classification.md, ADRs 0001–0004, runbook, plan/todo.
+- [ ] Task 12: Docs including README, data_classification.md, ADRs 0001-0004, runbook, and plan/todo.
       Verify: README quick start works on a fresh clone path; docs match the code.
-- [ ] Task 13: Final verification — full pytest, `dbt run && dbt test`,
+- [ ] Task 13: Final verification with full pytest, `dbt run && dbt test`,
       end-to-end pipeline run; radon complexity pass; commits per slice.
 
 ### Checkpoint: Complete

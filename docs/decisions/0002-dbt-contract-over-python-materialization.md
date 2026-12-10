@@ -13,15 +13,15 @@ its test framework. The question is what dbt should own.
 
 A second question followed: if dbt re-materialized a governed table, a rerun
 would resurrect rows deleted by a right-to-be-forgotten request unless the
-deletion also swept the dbt source — two sources of truth for the same row.
+deletion also swept the dbt source: two sources of truth for the same row.
 
 ## Decision
 Python builds `silver.stg_customers_governed`, the only materialized governed
 table. dbt materializes nothing downstream of it:
 
-- `silver.customers_governed` — a view; the formal contract with schema tests.
+- `silver.customers_governed`: a view; the formal contract with schema tests.
 - `gold.customers_analyst_view` / `customers_support_view` /
-  `customers_admin_view` — views over the contract.
+  `customers_admin_view`: views over the contract.
 
 Everything downstream of the staging table is a view, so a deletion in the
 staging table is visible in gold immediately, and the deletion workflow only
@@ -37,7 +37,7 @@ sweeps materialized tables (discovered dynamically, not listed by name).
 - One materialization point; deletion propagation is free for views.
 - dbt tests (`dbt test`) validate the contract and the leakage properties at
   build time; the runtime monitor covers the space between builds.
-- View-heavy gold means repeated expansion at query time — irrelevant at this
+- View-heavy gold means repeated expansion at query time; irrelevant at this
   scale, and materializing a gold table later is a deliberate act that the
   dynamic deletion sweep already covers.
 - The `generate_schema_name` macro pins models to the exact `silver`/`gold`

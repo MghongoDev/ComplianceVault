@@ -21,7 +21,7 @@ role and a written justification and log before they produce a value.
 ## Alternatives considered
 - Per-role database users and grants: DuckDB does not support them.
 - views-only enforcement (rely on nothing but the view definitions): views
-  control columns, not callers — anyone holding the file can query anything.
+  control columns, not callers: anyone holding the file can query anything.
 - Snowflake / BigQuery native security: correct production answer; out of
   scope for a local build (stretch goal).
 

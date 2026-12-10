@@ -3,7 +3,7 @@
 A PII-aware data pipeline that shows governance built into the architecture:
 automated PII detection, masking and encryption at the bronze→silver boundary,
 role-based gold views, full audit logging, and a right-to-be-forgotten
-deletion workflow that cascades correctly across layers — all on synthetic
+deletion workflow that cascades correctly across layers, all on synthetic
 data, fully testable, with CI that fails the build if plaintext PII ever
 leaks into a governed layer.
 
@@ -68,7 +68,7 @@ python scripts/run_pipeline.py
 ```
 
 The pipeline prints the detection scan, builds silver, and finishes with
-`dbt test` at `PASS=18`. Configuration is env-var driven — see
+`dbt test` at `PASS=18`. Configuration is env-var driven; see
 [.env.example](.env.example).
 
 ## Key design decisions
@@ -86,7 +86,7 @@ The pipeline prints the detection scan, builds silver, and finishes with
   PII ([ADR-0004](docs/decisions/0004-justification-gated-decryption-and-hashed-deletion-log.md)).
 
 The full column register lives in
-[docs/data_classification.md](docs/data_classification.md) — the source of
+[docs/data_classification.md](docs/data_classification.md), the source of
 truth the code implements, including where automated detection disagreed with
 it and why the table wins.
 
@@ -94,7 +94,7 @@ it and why the table wins.
 
 Transcripts from a real run (reproduce with the Quick start plus the runbook).
 
-**Deletion cascade — record exists in three layers, is deleted, proof retained:**
+**Deletion cascade: record exists in three layers, is deleted, proof retained:**
 
 ```
 $ python -m governance.deletion_workflow 42
@@ -118,7 +118,7 @@ gold.customers_analyst_view: 0 rows remain
 deletion log: [('504c2ce8fd66fb1c', 'compliance-team')]   ← hashed, no PII
 ```
 
-**Boundary holds — scans against the governed layer:**
+**Boundary holds: scans against the governed layer:**
 
 ```
 plaintext SSN format in ssn_encrypted: 0
@@ -129,7 +129,7 @@ sample: [(1, 'A*** H***', 'd***@example.net', '1988',
 
 **The dbt leakage tests catch a deliberate break.** Comment out the masking
 call in `apply_governance.py`, rebuild, and `dbt test` fails with
-`assert_no_plaintext_email_in_gold_analyst_view` returning rows — the same
+`assert_no_plaintext_email_in_gold_analyst_view` returning rows; the same
 control CI enforces on every push:
 
 ```

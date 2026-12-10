@@ -17,7 +17,7 @@ being plaintext. Three options:
 
 Options 1 and 2 mean every new consumer multiplies the places where plaintext
 can leak: one forgotten view or one new dashboard defeats the control. They
-also put masking logic in the wrong place — downstream, where review pressure
+also put masking logic in the wrong place: downstream, where review pressure
 is lowest.
 
 ## Decision
@@ -41,6 +41,6 @@ and logs sensitive access before producing the value.
 - Role views cannot expose what silver never had; adding a gold view cannot
   create a leak by omission.
 - Cost: the justified-lookup path must exist for support/admin workflows, and
-  it reads bronze — a tightly scoped exception that must stay the only one.
+  it reads bronze; a tightly scoped exception that must stay the only one.
 - Lossy by design: masked values cannot be un-masked, so analyses needing
   plaintext must go through the audit-logged path, not around it.

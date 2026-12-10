@@ -30,7 +30,7 @@ realistic customer table so the governance decisions transfer.
 | payment_token | Restricted | Fernet-encrypted at the boundary; decrypted only by admin with written justification |
 | street_address | Quasi-identifier | House number dropped at the boundary (`123 Main St` → `Main St`); street kept for support |
 | city, state | Quasi-identifier (coarse) | Kept unmasked; coarse enough for analytics |
-| zip_code | Quasi-identifier | Dropped at the boundary — zip + birth year re-identifies (the k-anonymity pairing) |
+| zip_code | Quasi-identifier | Dropped at the boundary; zip + birth year re-identifies (the k-anonymity pairing) |
 | signup_date | Non-PII | Unrestricted |
 | marketing_opt_in | Non-PII | Unrestricted |
 | account_status | Non-PII | Unrestricted |
@@ -51,14 +51,14 @@ truth. Findings from the current scan against known ground truth:
   (PHONE_NUMBER), date_of_birth (DATE_TIME), city/state/street (LOCATION), and
   ssn_like_id + payment_token via the custom US_SSN_LIKE / PAYMENT_TOKEN
   recognizers registered in `pii_detection.py`.
-- False positives: customer_id and signup_date — digit strings read as dates.
+- False positives: customer_id and signup_date read as dates.
   signup_date is genuinely a date, but a signup date alone identifies no one.
 - Miss: zip_code carries no default recognizer, yet it is the quasi-identifier
   that matters most when paired with birth year. Only this table catches it.
 
 Conclusion: automated detection reduces the chance an unregistered column
 slips through; it does not replace a maintained classification. The
-`verify_pii_rule_coverage` check in `apply_governance.py` closes the loop —
+`verify_pii_rule_coverage` check in `apply_governance.py` closes the loop:
 the governed layer refuses to build while a detection-flagged column has no
 rule here or in `COLUMN_RULES`.
 
@@ -71,4 +71,4 @@ rule here or in `COLUMN_RULES`.
   deletion without retaining the PII it proves deleted.
 - `audit.access_log` and `audit.sensitive_access_log` have no retention policy
   in this build. Production keeps audit logs for years but not in the hot
-  query path — archive on a schedule (see the runbook).
+  query path; archive on a schedule (see the runbook).

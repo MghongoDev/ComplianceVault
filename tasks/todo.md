@@ -1,4 +1,4 @@
-# ComplianceVault — Task List
+# ComplianceVault: Task List
 
 Companion to `tasks/plan.md`. Check items as they complete.
 

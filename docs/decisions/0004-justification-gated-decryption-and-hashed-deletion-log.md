@@ -19,12 +19,12 @@ Two controls needed explicit design:
 ## Decision
 - Decryption happens only in `admin_decrypt_field`, which requires the admin
   role and a non-empty justification string, and writes the sensitive-access
-  record BEFORE decrypting. The justification is not validated for quality —
-  the point is that the code itself makes decryption a documented, deliberate
+  record BEFORE decrypting. The justification is not validated for quality.
+  The point is that the code itself makes decryption a documented, deliberate
   act. Unmasked non-restricted fields follow the same shape through
   `lookup_customer_unmasked` (support or admin).
 - The deletion log (`audit.deletion_log`) stores a salted, deterministic hash
-  of the customer ID, the requester, timestamps, and the layers processed —
+  of the customer ID, the requester, timestamps, and the layers processed,
   never the raw ID.
 
 ## Alternatives considered
@@ -41,7 +41,7 @@ Two controls needed explicit design:
   casually.
 - Key management is the weak point of this build: the Fernet key is a file
   (`secrets/encryption.key`, gitignored). Lost key means unrecoverable
-  ciphertext — `decrypt_value` says exactly that. Production uses a managed
+  ciphertext. `decrypt_value` says exactly that. Production uses a managed
   KMS (AWS KMS, GCP KMS, HashiCorp Vault) with rotation; key rotation is a
   listed stretch goal.
 - Sensitive access is logged before the value exists, so a crash mid-decrypt
