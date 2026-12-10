@@ -30,4 +30,4 @@ Companion to `tasks/plan.md`. Check items as they complete.
 - [x] Task 10: Compliance monitor
 - [x] Task 11: CI workflow
 - [x] Task 12: Docs (README, classification, ADRs, runbook)
-- [ ] Task 13: Final verification and clean tree
+- [x] Task 13: Final verification and clean tree
