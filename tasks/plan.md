@@ -2,8 +2,8 @@
 
 A PII-aware data pipeline with automated detection, boundary masking/encryption,
 role-based access, full audit logging, and a right-to-be-forgotten deletion
-cascade. All data is synthetic (Faker). Built from
-`compliancevault-implementation-guide.md` in the repository root.
+cascade. All data is synthetic (Faker). The task list is tracked in
+[tasks/todo.md](tasks/todo.md).
 
 ## Architecture Decisions
 
